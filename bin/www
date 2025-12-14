@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+"use strict";
+
+require("dotenv").config();
+const http = require("http");
+const app = require("../app");
+
+const port = normalizePort(process.env.PORT || "3007");
+app.set("port", port);
+
+const server = http.createServer(app);
+server.listen(port);
+
+server.on("listening", () => {
+  console.log(`orbit-langchain-lab listening on port ${port}`);
+});
+
+function normalizePort(val) {
+  const p = parseInt(val, 10);
+  if (Number.isNaN(p)) return val;
+  if (p >= 0) return p;
+  return false;
+}
